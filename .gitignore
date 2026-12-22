@@ -1,0 +1,10 @@
+node_modules/
+dist/
+*.local
+.env*
+!.env.example
+*.mp4
+playwright-report/
+test-results/
+*.log
+*.tsbuildinfo

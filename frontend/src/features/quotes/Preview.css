@@ -1,0 +1,213 @@
+.quote-preview {
+  height: 100dvh;
+  overflow: hidden;
+  background: #f2f5fa;
+  color: #10172c;
+}
+
+.quote-sheet {
+  max-width: 980px;
+  min-height: 297mm;
+  margin: 0 auto;
+  padding: clamp(24px, 3vw, 46px);
+  background: white;
+  box-shadow: 0 3px 20px #10172c10, 0 0 0 1px #dce2eb;
+  font-size: 13px;
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.quote-caption, .quote-lines thead th, .quote-lines td::before {
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.085em;
+  text-transform: uppercase;
+}
+
+.quote-customer, .quote-disclaimer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 24px;
+}
+
+.quote-lines {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  border: 1px solid #dce2eb;
+  text-align: right;
+}
+
+.quote-lines thead th {
+  padding: 11px 8px;
+  background: #f2f5fa;
+  color: #45516a;
+  border-block: 1px solid #dce2eb;
+}
+
+.quote-lines :is(td,th) + :is(td,th) {border-left: 1px solid #dce2eb;}
+.quote-lines tr {
+  break-inside: avoid;
+}
+
+.quote-lines tbody tr + tr {
+  border-top: 1px solid #dce2eb;
+}
+
+.quote-lines tbody th {
+  padding: 15px 8px;
+  font-size: 12px;
+  color: #45516a;
+}
+
+.quote-lines td {
+  vertical-align: middle;
+  padding: 15px 8px;
+}
+
+.quote-spec {
+  display: grid;
+  grid-template-columns: minmax(108px, 44%) minmax(0, 1fr);
+  align-items: center;
+  gap: 18px;
+}
+
+.quote-elevation {
+  width: 100%;
+  height: 138px;
+}
+
+.quote-assembly { break-after: avoid; }
+
+.quote-assembly .quote-elevation {
+  width: 100%;
+  height: 132px;
+}
+
+/* Separate rows allow long opening schedules to paginate between modules. */
+.quote-lines .quote-opening td {
+  grid-column: 1 / -1;
+  padding: 9px 0;
+  font-size: 12px;
+  text-align: left;
+  color: #45516a;
+}
+
+.quote-lines .quote-opening td::before { display: none; }
+
+.opening-spec {
+  display: grid;
+  grid-template-columns: 28px 105px 1fr;
+  gap: 10px;
+}
+
+.opening-spec strong { color: #054afa; }
+
+.quote-disclaimer {
+  margin-top: 56px;
+  padding-top: 12px;
+  color: #58657a;
+  font-size: 11px;
+  border-top: 1px solid #dce2eb;
+}
+
+@media screen and (max-width: 920px) {
+  .quote-sheet {
+    margin: 0 auto;
+    min-height: 0;
+    padding: 24px clamp(16px, 5vw, 36px);
+  }
+
+  .quote-lines, .quote-lines tbody {
+    display: block;
+  }
+
+  .quote-lines thead {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  .quote-lines tbody tr {
+    display: grid;
+    grid-template-columns: 1fr 2fr 2fr;
+    border-top: 1px solid #dce2eb;
+  }
+
+  .quote-lines tbody th {
+    grid-column: 1 / -1;
+  }
+
+  .quote-lines { border: 0; }
+  .quote-lines tbody th {padding: 14px 0;}
+  .quote-lines :is(td,th) + :is(td,th) {border:0;}
+  .quote-lines td { padding: 0 0 20px; }
+  .quote-lines td:first-of-type { text-align: left; }
+
+  .quote-lines td::before {
+    content: attr(data-label);
+    display: block;
+    color: #58657a;
+    margin-bottom: 4px;
+  }
+
+  .quote-spec { gap: 12px; }
+}
+
+@media screen and (max-width: 520px) {
+  .opening-spec { grid-template-columns: 28px minmax(0, 1fr); row-gap: 2px; }
+  .opening-spec > div { grid-column: 2; }
+  .quote-spec { grid-template-columns: minmax(90px, 36%) minmax(0, 1fr); }
+  .quote-elevation { width: 100%; }
+}
+
+@page sill-quote {
+  size: A4 portrait;
+  margin: 14mm 14mm 20mm;
+  @bottom-left {
+    content: "Sill  ·  Demo only. Not valid for orders or fabrication.";
+    font: 10px "Inter Variable", sans-serif;
+    color: #45516a;
+  }
+  @bottom-right {
+    content: counter(page) "  /  " counter(pages);
+    font: 10px "Inter Variable", sans-serif;
+    color: #45516a;
+  }
+}
+
+@media print {
+  html:has(.quote-preview), body:has(.quote-preview), #root:has(.quote-preview), .quote-preview {
+    page: sill-quote;
+    height: auto;
+    overflow: visible;
+    background: white;
+    print-color-adjust: exact;
+  }
+
+  .quote-sheet {
+    max-width: none;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    box-shadow: none;
+  }
+
+  .quote-lines thead { display: table-header-group; }
+  .quote-elevation { height: 110px; }
+  .quote-sheet { font-size:12px; }
+  .quote-sheet > header { padding-bottom: 16px; }
+  .quote-sheet > section:first-of-type { margin-block: 20px; }
+  .quote-sheet h1 { margin-bottom: 14px; }
+  .quote-lines tbody th, .quote-lines tbody td { padding-block: 11px; }
+  .quote-lines .quote-opening td { padding-block: 7px; }
+  .quote-lines tbody tr:last-child { break-after: avoid; }
+  .quote-lines { break-after: avoid; }
+
+  .quote-disclaimer, [data-sonner-toaster] { display: none; }
+}

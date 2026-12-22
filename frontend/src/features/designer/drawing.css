@@ -1,0 +1,81 @@
+.window-drawing {
+  display: block;
+  user-select: none;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.window-drawing [role="button"] {
+  outline: none;
+  cursor: pointer;
+}
+
+.window-drawing .drawing-highlight {
+  fill: transparent;
+  stroke: transparent;
+  stroke-width: 2px;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.window-drawing [role="button"]:is(:hover, :focus-visible) .drawing-highlight {
+  fill: rgb(51 122 255 / 16%);
+  stroke: #4885fa;
+}
+
+.window-drawing [aria-pressed="true"] .drawing-highlight,
+.window-drawing [role="button"]:focus-visible .drawing-highlight {
+  fill: rgb(45 98 252 / 18%);
+  stroke: #0042ff;
+  stroke-width: 2.5px;
+}
+
+.window-drawing .drawing-dimension {
+  color: #111b2d;
+}
+
+.window-drawing .drawing-dimension[role="button"]:is(:hover, :focus-visible) {
+  color: #0042ff;
+  cursor: text;
+}
+
+.window-drawing .drawing-dimension[role="button"]:is(:hover, :focus-visible) rect {
+  fill: #e4edff;
+}
+
+.window-drawing .drawing-panel-note {
+  fill: #233e5c;
+  paint-order: stroke;
+  stroke: rgb(255 255 255 / 65%);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  font-size: 11px;
+  font-weight: 550;
+  text-anchor: middle;
+}
+
+.window-drawing .drawing-cell rect {
+  fill: transparent;
+  stroke: transparent;
+  stroke-width: 2.5;
+}
+
+.window-drawing .drawing-cell:is(:hover, :focus-visible) rect {
+  fill: rgb(15 86 255 / 10%);
+  stroke: #044af9;
+}
+
+.window-drawing .drawing-divider g {
+  fill: #fff;
+  stroke: #4f6482;
+}
+
+.window-drawing .drawing-divider[role="button"]:is(:hover, :focus-visible) > path:first-child {
+  stroke: #044af9;
+  stroke-width: 3;
+}
+
+.window-drawing .drawing-divider[role="button"]:is(:hover, :focus-visible) g {
+  fill: #044af9;
+  stroke: #fff;
+}

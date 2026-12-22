@@ -1,0 +1,8 @@
+{
+  "unstable": ["sloppy-imports"],
+  "imports": {
+    "decimal.js": "npm:decimal.js@^10.5.0",
+    "zod": "npm:zod@^4.1.11",
+    "@supabase/supabase-js": "npm:@supabase/supabase-js@^2.121.0"
+  }
+}
